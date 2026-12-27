@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "DefaultOverrides": {
+      "additionalProperties": false,
+      "properties": {
+        "fps": {
+          "anyOf": [
+            {
+              "maximum": 60,
+              "minimum": 4,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fps"
+        },
+        "cadence": {
+          "anyOf": [
+            {
+              "maximum": 60,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cadence"
+        },
+        "frames": {
+          "anyOf": [
+            {
+              "maximum": 161,
+              "minimum": 17,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frames"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        }
+      },
+      "title": "DefaultOverrides",
+      "type": "object"
+    },
+    "Defaults": {
+      "additionalProperties": false,
+      "properties": {
+        "fps": {
+          "default": 24,
+          "maximum": 60,
+          "minimum": 4,
+          "title": "Fps",
+          "type": "integer"
+        },
+        "cadence": {
+          "default": 12,
+          "maximum": 60,
+          "minimum": 1,
+          "title": "Cadence",
+          "type": "integer"
+        },
+        "frames": {
+          "default": 73,
+          "maximum": 161,
+          "minimum": 17,
+          "title": "Frames",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 48217,
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "title": "Defaults",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "title": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Title",
+      "type": "string"
+    },
+    "style": {
+      "default": "Graphite pencil, clean silhouettes, warm white paper.",
+      "maxLength": 2000,
+      "title": "Style",
+      "type": "string"
+    },
+    "defaults": {
+      "$ref": "#/$defs/Defaults"
+    },
+    "class_defaults": {
+      "additionalProperties": {
+        "$ref": "#/$defs/DefaultOverrides"
+      },
+      "propertyNames": {
+        "enum": [
+          "character.2d",
+          "prop.2d",
+          "background.2d",
+          "diagram.2d"
+        ]
+      },
+      "title": "Class Defaults",
+      "type": "object"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "title": "ProjectCreate",
+  "type": "object"
+}

@@ -1,0 +1,18 @@
+{
+  "schema_version": "asset-request/v1",
+  "project_id": "project-copy-id-from-schema",
+  "asset_name": "Professor Owl",
+  "representation": "flipbook.rgba",
+  "request": "Blink once, tilt slightly, then return to neutral.",
+  "constraints": {
+    "preserve_identity": true,
+    "loop_requested": true,
+    "background": "auto"
+  },
+  "settings": {
+    "frames": 73,
+    "fps": 24,
+    "cadence": 12,
+    "seed": 48217
+  }
+}

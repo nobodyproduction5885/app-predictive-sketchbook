@@ -1,0 +1,23 @@
+{
+  "name": "app-predictive-sketchbook",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Predictive visual asset and flipbook studio",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build-ui.mjs",
+    "build:check": "node scripts/build-ui.mjs --check",
+    "typecheck": "tsc --noEmit",
+    "test": "python -m pytest",
+    "check": "node scripts/check-source.mjs",
+    "serve": "python -m sketchbook --open",
+    "validate": "npm run check && npm run typecheck && npm run build:check && python -m pytest"
+  },
+  "devDependencies": {
+    "typescript": "5.8.3"
+  },
+  "license": "SEE LICENSE IN LICENSE"
+}

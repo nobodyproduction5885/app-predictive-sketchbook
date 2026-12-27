@@ -1,0 +1,193 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AssetRequestConstraints": {
+      "additionalProperties": false,
+      "properties": {
+        "preserve_identity": {
+          "default": true,
+          "title": "Preserve Identity",
+          "type": "boolean"
+        },
+        "loop_requested": {
+          "default": false,
+          "title": "Loop Requested",
+          "type": "boolean"
+        },
+        "background": {
+          "default": "auto",
+          "enum": [
+            "opaque",
+            "transparent",
+            "auto"
+          ],
+          "title": "Background",
+          "type": "string"
+        }
+      },
+      "title": "AssetRequestConstraints",
+      "type": "object"
+    },
+    "SettingOverrides": {
+      "additionalProperties": false,
+      "properties": {
+        "fps": {
+          "anyOf": [
+            {
+              "maximum": 60,
+              "minimum": 4,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fps"
+        },
+        "cadence": {
+          "anyOf": [
+            {
+              "maximum": 60,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cadence"
+        },
+        "frames": {
+          "anyOf": [
+            {
+              "maximum": 161,
+              "minimum": 17,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frames"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        }
+      },
+      "title": "SettingOverrides",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "asset-request/v1",
+      "default": "asset-request/v1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "project_id": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,119}$",
+      "title": "Project Id",
+      "type": "string"
+    },
+    "asset_id": {
+      "anyOf": [
+        {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,119}$",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Asset Id"
+    },
+    "asset_name": {
+      "anyOf": [
+        {
+          "maxLength": 120,
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Asset Name"
+    },
+    "asset_class": {
+      "anyOf": [
+        {
+          "enum": [
+            "character.2d",
+            "prop.2d",
+            "background.2d",
+            "diagram.2d"
+          ],
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Asset Class"
+    },
+    "representation": {
+      "enum": [
+        "static.rgba",
+        "flipbook.rgba"
+      ],
+      "title": "Representation",
+      "type": "string"
+    },
+    "request": {
+      "maxLength": 8000,
+      "minLength": 3,
+      "title": "Request",
+      "type": "string"
+    },
+    "reference_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Id"
+    },
+    "constraints": {
+      "$ref": "#/$defs/AssetRequestConstraints"
+    },
+    "settings": {
+      "$ref": "#/$defs/SettingOverrides"
+    }
+  },
+  "required": [
+    "project_id",
+    "representation",
+    "request"
+  ],
+  "title": "AssetRequest",
+  "type": "object",
+  "description": "Creative intent. Deliberately contains no provider/model/execution authorization."
+}

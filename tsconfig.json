@@ -1,0 +1,9 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ES2022", "moduleResolution": "Bundler",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"], "jsx": "react", "strict": true,
+    "noUnusedLocals": true, "noUnusedParameters": true, "noFallthroughCasesInSwitch": true,
+    "noEmitOnError": true, "skipLibCheck": false, "rootDir": "ui", "outDir": "web/app"
+  },
+  "include": ["ui/**/*.ts", "ui/**/*.tsx", "ui/**/*.d.ts"]
+}

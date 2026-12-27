@@ -1,0 +1,17 @@
+{
+  "react": "18.2.0",
+  "reactDom": "18.2.0",
+  "source": "Existing JupyterLab distribution, MIT-licensed React production modules",
+  "files": [
+    {
+      "name": "6540.51c00e890179a4832552.js",
+      "sha256": "6af644f0b2def8b62db1935a15c97c97cc1c9d0fa1f70af1ffd83a5cca080b61"
+    },
+    {
+      "name": "961.29c067b15a524e556eed.js",
+      "sha256": "4c0e5031d01762064070ac8f272fcb191164fea351f61bdd6477f584ea829b15"
+    }
+  ],
+  "runtimeSha256": "0215fd632554b1fac3b5287d86ab26edab110d3d215f1ebfbe1572a6db33e569",
+  "reactDomInternalVersion": "18.2.0-next-9e3b772b8-20220608"
+}

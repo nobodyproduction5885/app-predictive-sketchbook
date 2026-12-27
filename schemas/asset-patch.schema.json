@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "DefaultOverrides": {
+      "additionalProperties": false,
+      "properties": {
+        "fps": {
+          "anyOf": [
+            {
+              "maximum": 60,
+              "minimum": 4,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Fps"
+        },
+        "cadence": {
+          "anyOf": [
+            {
+              "maximum": 60,
+              "minimum": 1,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Cadence"
+        },
+        "frames": {
+          "anyOf": [
+            {
+              "maximum": 161,
+              "minimum": 17,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Frames"
+        },
+        "seed": {
+          "anyOf": [
+            {
+              "maximum": 2147483647,
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Seed"
+        }
+      },
+      "title": "DefaultOverrides",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "defaults": {
+      "$ref": "#/$defs/DefaultOverrides"
+    },
+    "name": {
+      "maxLength": 120,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+    },
+    "asset_class": {
+      "default": "character.2d",
+      "enum": [
+        "character.2d",
+        "prop.2d",
+        "background.2d",
+        "diagram.2d"
+      ],
+      "title": "Asset Class",
+      "type": "string"
+    },
+    "description": {
+      "default": "",
+      "maxLength": 8000,
+      "title": "Description",
+      "type": "string"
+    },
+    "identity": {
+      "default": "",
+      "maxLength": 3000,
+      "title": "Identity",
+      "type": "string"
+    },
+    "depiction": {
+      "default": "fictional",
+      "enum": [
+        "fictional",
+        "decorative",
+        "schematic",
+        "technical"
+      ],
+      "title": "Depiction",
+      "type": "string"
+    },
+    "expected_revision": {
+      "minimum": 0,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "source_notes": {
+      "default": "",
+      "maxLength": 8000,
+      "title": "Source Notes",
+      "type": "string"
+    },
+    "rights": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "user_reviewed",
+        "restricted"
+      ],
+      "title": "Rights",
+      "type": "string"
+    },
+    "anchor_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Anchor Id"
+    }
+  },
+  "required": [
+    "name",
+    "expected_revision"
+  ],
+  "title": "AssetPatch",
+  "type": "object"
+}

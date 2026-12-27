@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "expected_revision": {
+      "minimum": 0,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "version": {
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "title": "Version",
+      "type": "string",
+      "maxLength": 80
+    },
+    "clip_ids": {
+      "items": {
+        "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,119}$",
+        "type": "string"
+      },
+      "maxItems": 64,
+      "title": "Clip Ids",
+      "type": "array"
+    },
+    "rights_acknowledged": {
+      "title": "Rights Acknowledged",
+      "type": "boolean"
+    },
+    "include_private_provenance": {
+      "default": false,
+      "title": "Include Private Provenance",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "expected_revision",
+    "version",
+    "clip_ids",
+    "rights_acknowledged"
+  ],
+  "title": "PublishRequest",
+  "type": "object"
+}

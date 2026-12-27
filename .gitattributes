@@ -1,0 +1,15 @@
+# Auto detect text files and perform LF normalization
+* text=auto
+
+# The pinned TypeScript build is compared byte-for-byte on every platform.
+web/app/** text eol=lf
+
+# Keep the hash-verified offline runtime identical in Windows checkouts.
+web/vendor/react-runtime.js text eol=lf
+
+# Tauri writes this manifest with LF during bundling.
+src-tauri/Cargo.toml text eol=lf
+
+# Preserve upstream license bytes and deterministic notice-input metadata.
+notices/texts/*.license -text
+notices/native-inputs.json text eol=lf

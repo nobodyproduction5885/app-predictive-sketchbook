@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "predictive-sketchbook"
+version = "0.1.0"
+description = "Local-first predictive visual asset and flipbook studio"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+  "fastapi==0.133.0", "uvicorn==0.48.0", "pydantic==2.13.4",
+  "Pillow==12.3.0", "httpx==0.28.1", "jsonschema==4.26.0"
+]
+
+[project.optional-dependencies]
+dev = ["pytest==9.0.2", "coverage==7.13.3"]
+
+[project.scripts]
+sketchbook = "sketchbook.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["sketchbook*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.coverage.run]
+source = ["sketchbook"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true

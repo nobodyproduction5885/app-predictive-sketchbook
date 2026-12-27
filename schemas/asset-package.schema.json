@@ -1,0 +1,341 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "AnchorPoint": {
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "pattern": "^[a-z][a-z0-9_]{0,40}$",
+          "title": "Name",
+          "type": "string"
+        },
+        "x": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        }
+      },
+      "required": [
+        "name",
+        "x",
+        "y"
+      ],
+      "title": "AnchorPoint",
+      "type": "object"
+    },
+    "Coordinates": {
+      "additionalProperties": false,
+      "properties": {
+        "origin": {
+          "const": "top-left",
+          "title": "Origin",
+          "type": "string"
+        },
+        "x_direction": {
+          "const": "right",
+          "title": "X Direction",
+          "type": "string"
+        },
+        "y_direction": {
+          "const": "down",
+          "title": "Y Direction",
+          "type": "string"
+        },
+        "units": {
+          "const": "normalized",
+          "title": "Units",
+          "type": "string"
+        }
+      },
+      "required": [
+        "origin",
+        "x_direction",
+        "y_direction",
+        "units"
+      ],
+      "title": "Coordinates",
+      "type": "object"
+    },
+    "Exposure": {
+      "additionalProperties": false,
+      "properties": {
+        "hash": {
+          "pattern": "^[0-9a-f]{64}$",
+          "title": "Hash",
+          "type": "string"
+        },
+        "ticks": {
+          "maximum": 600,
+          "minimum": 1,
+          "title": "Ticks",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "hash",
+        "ticks"
+      ],
+      "title": "Exposure",
+      "type": "object"
+    },
+    "PackageAsset": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,119}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "version": {
+          "pattern": "^\\d+\\.\\d+\\.\\d+$",
+          "title": "Version",
+          "type": "string",
+          "maxLength": 80
+        },
+        "class": {
+          "enum": [
+            "character.2d",
+            "prop.2d",
+            "background.2d",
+            "diagram.2d"
+          ],
+          "title": "Class",
+          "type": "string"
+        },
+        "representation": {
+          "enum": [
+            "static.rgba",
+            "flipbook.rgba"
+          ],
+          "title": "Representation",
+          "type": "string"
+        },
+        "source_revision": {
+          "minimum": 0,
+          "title": "Source Revision",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "version",
+        "class",
+        "representation",
+        "source_revision"
+      ],
+      "title": "PackageAsset",
+      "type": "object"
+    },
+    "PackageClip": {
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,119}$",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "maxLength": 120,
+          "minLength": 1,
+          "title": "Name",
+          "type": "string"
+        },
+        "fps": {
+          "maximum": 60,
+          "minimum": 4,
+          "title": "Fps",
+          "type": "integer"
+        },
+        "frames": {
+          "items": {
+            "$ref": "#/$defs/Exposure"
+          },
+          "maxItems": 600,
+          "minItems": 1,
+          "title": "Frames",
+          "type": "array"
+        },
+        "entry_state": {
+          "maxLength": 80,
+          "title": "Entry State",
+          "type": "string"
+        },
+        "exit_state": {
+          "maxLength": 80,
+          "title": "Exit State",
+          "type": "string"
+        },
+        "loop_requested": {
+          "title": "Loop Requested",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "fps",
+        "frames",
+        "entry_state",
+        "exit_state",
+        "loop_requested"
+      ],
+      "title": "PackageClip",
+      "type": "object"
+    },
+    "Rights": {
+      "additionalProperties": false,
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "user_reviewed"
+          ],
+          "title": "Status",
+          "type": "string"
+        },
+        "publication_acknowledged": {
+          "const": true,
+          "title": "Publication Acknowledged",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "status",
+        "publication_acknowledged"
+      ],
+      "title": "Rights",
+      "type": "object"
+    },
+    "Semantics": {
+      "additionalProperties": false,
+      "properties": {
+        "depiction": {
+          "enum": [
+            "fictional",
+            "decorative",
+            "schematic",
+            "technical"
+          ],
+          "title": "Depiction",
+          "type": "string"
+        },
+        "technical_review": {
+          "const": "not_verified",
+          "title": "Technical Review",
+          "type": "string"
+        },
+        "source_notes": {
+          "maxLength": 8000,
+          "title": "Source Notes",
+          "type": "string"
+        }
+      },
+      "required": [
+        "depiction",
+        "technical_review",
+        "source_notes"
+      ],
+      "title": "Semantics",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema": {
+      "const": "asset-package/v1",
+      "title": "Schema",
+      "type": "string"
+    },
+    "contract_status": {
+      "const": "proposed; consumer conformance required",
+      "title": "Contract Status",
+      "type": "string"
+    },
+    "asset": {
+      "$ref": "#/$defs/PackageAsset"
+    },
+    "capabilities": {
+      "items": {
+        "enum": [
+          "transform.2d",
+          "clip.play"
+        ],
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 1,
+      "title": "Capabilities",
+      "type": "array"
+    },
+    "coordinates": {
+      "$ref": "#/$defs/Coordinates"
+    },
+    "anchor_hash": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Anchor Hash",
+      "type": "string"
+    },
+    "anchors": {
+      "items": {
+        "$ref": "#/$defs/AnchorPoint"
+      },
+      "maxItems": 24,
+      "title": "Anchors",
+      "type": "array"
+    },
+    "clips": {
+      "items": {
+        "$ref": "#/$defs/PackageClip"
+      },
+      "maxItems": 64,
+      "title": "Clips",
+      "type": "array"
+    },
+    "semantics": {
+      "$ref": "#/$defs/Semantics"
+    },
+    "rights": {
+      "$ref": "#/$defs/Rights"
+    },
+    "integrity": {
+      "const": "files.json",
+      "title": "Integrity",
+      "type": "string"
+    },
+    "provenance": {
+      "const": "provenance.json",
+      "title": "Provenance",
+      "type": "string"
+    }
+  },
+  "required": [
+    "schema",
+    "contract_status",
+    "asset",
+    "capabilities",
+    "coordinates",
+    "anchor_hash",
+    "anchors",
+    "clips",
+    "semantics",
+    "rights",
+    "integrity",
+    "provenance"
+  ],
+  "title": "AssetManifest",
+  "type": "object"
+}

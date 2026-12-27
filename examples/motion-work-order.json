@@ -1,0 +1,17 @@
+{
+  "schema_version": "work-order/v1",
+  "project_id": "project-copy-id-from-schema",
+  "asset_name": "Professor Owl",
+  "kind": "motion",
+  "provider": "fal",
+  "direction": "Blink once, tilt slightly, then return to neutral.",
+  "settings": {
+    "frames": 73,
+    "fps": 24,
+    "cadence": 12,
+    "seed": 48217
+  },
+  "loop_requested": true,
+  "reservation_cents": 50,
+  "idempotency_key": "owl-blink-request-001"
+}

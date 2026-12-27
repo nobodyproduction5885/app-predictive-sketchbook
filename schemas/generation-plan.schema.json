@@ -1,0 +1,216 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Defaults": {
+      "additionalProperties": false,
+      "properties": {
+        "fps": {
+          "default": 24,
+          "maximum": 60,
+          "minimum": 4,
+          "title": "Fps",
+          "type": "integer"
+        },
+        "cadence": {
+          "default": 12,
+          "maximum": 60,
+          "minimum": 1,
+          "title": "Cadence",
+          "type": "integer"
+        },
+        "frames": {
+          "default": 73,
+          "maximum": 161,
+          "minimum": 17,
+          "title": "Frames",
+          "type": "integer"
+        },
+        "seed": {
+          "default": 48217,
+          "maximum": 2147483647,
+          "minimum": 0,
+          "title": "Seed",
+          "type": "integer"
+        }
+      },
+      "title": "Defaults",
+      "type": "object"
+    },
+    "Rectangle": {
+      "additionalProperties": false,
+      "properties": {
+        "x": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "X",
+          "type": "number"
+        },
+        "y": {
+          "maximum": 1,
+          "minimum": 0,
+          "title": "Y",
+          "type": "number"
+        },
+        "width": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Width",
+          "type": "number"
+        },
+        "height": {
+          "exclusiveMinimum": 0,
+          "maximum": 1,
+          "title": "Height",
+          "type": "number"
+        }
+      },
+      "required": [
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "title": "Rectangle",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "kind": {
+      "enum": [
+        "anchor",
+        "motion"
+      ],
+      "title": "Kind",
+      "type": "string"
+    },
+    "provider": {
+      "enum": [
+        "openai",
+        "fal",
+        "comfyui"
+      ],
+      "title": "Provider",
+      "type": "string"
+    },
+    "asset_id": {
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9._-]{0,119}$",
+      "title": "Asset Id",
+      "type": "string"
+    },
+    "expected_revision": {
+      "minimum": 0,
+      "title": "Expected Revision",
+      "type": "integer"
+    },
+    "direction": {
+      "maxLength": 8000,
+      "minLength": 3,
+      "title": "Direction",
+      "type": "string"
+    },
+    "reference_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Reference Id"
+    },
+    "settings": {
+      "$ref": "#/$defs/Defaults"
+    },
+    "quality": {
+      "default": "medium",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "auto"
+      ],
+      "title": "Quality",
+      "type": "string"
+    },
+    "background": {
+      "default": "opaque",
+      "enum": [
+        "opaque",
+        "transparent",
+        "auto"
+      ],
+      "title": "Background",
+      "type": "string"
+    },
+    "loop_requested": {
+      "default": false,
+      "title": "Loop Requested",
+      "type": "boolean"
+    },
+    "editable_region": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/Rectangle"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "reservation_cents": {
+      "default": 0,
+      "maximum": 100000,
+      "minimum": 0,
+      "title": "Reservation Cents",
+      "type": "integer"
+    },
+    "acknowledge_external_processing": {
+      "default": false,
+      "title": "Acknowledge External Processing",
+      "type": "boolean"
+    },
+    "model": {
+      "default": "",
+      "maxLength": 200,
+      "title": "Model",
+      "type": "string"
+    },
+    "workflow_hash": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Workflow Hash"
+    },
+    "resolved_prompt": {
+      "default": "",
+      "maxLength": 25000,
+      "title": "Resolved Prompt",
+      "type": "string"
+    }
+  },
+  "required": [
+    "kind",
+    "provider",
+    "asset_id",
+    "expected_revision",
+    "direction"
+  ],
+  "title": "GenerationPlan",
+  "type": "object"
+}
