@@ -20,7 +20,7 @@ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLI
 
 ## Other dependencies
 
-The Windows installer distributes `host/THIRD_PARTY_NOTICES.html` beside the bundled host executable. This self-contained document contains the actual host file/module inventory, compiled Windows Cargo inputs, component identities, full upstream license/notice texts and an embedded machine-readable inventory. It is generated and verified by `scripts/native_notices.py` during `scripts/Build-Windows.ps1`; see `notices/README.md` for its inputs, checks and provenance limits.
+A separately prepared Windows installer must distribute `host/THIRD_PARTY_NOTICES.html` beside the bundled host executable. This self-contained document contains the actual host file/module inventory, compiled Windows Cargo inputs, component identities, full upstream license/notice texts and an embedded machine-readable inventory. It is generated and verified by `scripts/native_notices.py` during `scripts/Build-Windows.ps1`; see `notices/README.md` for its inputs, checks and provenance limits.
 
 The native inventory includes CPython and its libraries, the actually collected Python distributions and setuptools-vendored modules, Pillow's compiled libraries (including AVIF codecs), Pydantic-core's native Rust inputs, PyInstaller's bootloader exception and runtime-hook terms, the compiled Tauri/Rust graph and standard library, redistributed Microsoft runtimes, the WebView2 SDK loader, and NSIS installer components. The React notice above is included unchanged. The application-owned integration identity record/module is not a third-party dependency.
 
@@ -28,4 +28,4 @@ FFmpeg/FFprobe and the Evergreen WebView2 Runtime are external prerequisites, no
 
 Source archives exclude installed dependency directories and generated native output. This root document alone is not the complete native notice artifact. Dependency upgrades or changes to binary inputs require a new inventory review; no SPDX declaration alone is treated as a redistribution conclusion. Some upstream precompiled components omit exact transitive build versions; the generated notice and acceptance evidence state those limits explicitly.
 
-No project-wide source license has been selected. This notices file is not a license grant for the original application source. Public release and licensing require an intentional owner decision.
+The [root license](LICENSE) sets the terms for the original application source. This notice describes third-party materials. Any installer needs its own inventory and redistribution review.
