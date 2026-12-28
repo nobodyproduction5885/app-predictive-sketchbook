@@ -30,8 +30,8 @@
       "bytes": 1674
     },
     "SECURITY.md": {
-      "sha256": "1a9eaeb83068e1a47722c652402a29f6232d96d42f8de42f283dd3afcb2e7db8",
-      "bytes": 1232
+      "sha256": "3db2eb52d9dccb25886ad58c2ea66a4af7285f3bb90aa08c97c09865d721ee10",
+      "bytes": 1520
     },
     "Start-Sketchbook.cmd": {
       "sha256": "586fef56801b3113595c22d22feb24bab6fe9959fb1dfdca3572a20f5740e545",
@@ -594,11 +594,11 @@
       "bytes": 12838
     },
     "src-tauri/Cargo.lock": {
-      "sha256": "00f9f1e098c013dc4e7d584f4a45c2abd57b75046f051add0fa8263377b928eb",
-      "bytes": 120570
+      "sha256": "f95fd4dbd33c5a0639c4246b843f04b6d26dc971a5ceef61003c845499884c11",
+      "bytes": 97623
     },
     "src-tauri/Cargo.toml": {
-      "sha256": "cd0c68f5ffb6466d999a5771a0dfe688b774156f0d050d1aac017fc66b3f7cb9",
+      "sha256": "b8569a5f92ad5f8fcb70e70422e5a49c50e68e652828484eaa3bc2faaf7d6c27",
       "bytes": 497
     },
     "src-tauri/build.rs": {
