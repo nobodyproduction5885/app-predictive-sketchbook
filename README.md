@@ -1,27 +1,37 @@
 # Predictive Sketchbook
 
-Review and version reusable visual assets in a Windows workspace.
+**Application** · Source under review
 
-## Source overview
+Review and version visual assets in a Windows workspace. Private integration revisions remain unset.
 
-The workspace includes `src-tauri/`, `web/`, `ui/`, `tests/`, `schemas/`, `examples/`.
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Notices](THIRD_PARTY_NOTICES.md)
 
-See `package.json`, `pyproject.toml`, `src-tauri/Cargo.toml` for dependencies and toolchain settings.
+## Try a small example
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+Start with [`examples/asset-request.json`](examples/asset-request.json).
 
-## Local data
+Review a synthetic asset request and save one revision in a separate workspace. Verify that the original is still available before testing any export. Native packaging needs its own notices.
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+## Scope and data
 
+Use copies of images in a separate workspace. Private integration identities remain unconfigured. An installed Windows build requires additional dependency notices.
 
-## Source checks
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
 
-- Private integration revisions are unconfigured. Do not use this edition for verified handoffs until the integration owners supply and validate matching revisions.
-- Build the Python wheel with python -m build --wheel.
-- Install dependencies with npm ci --ignore-scripts and run npm run build.
-- Check Rust with cargo check --locked --manifest-path src-tauri/Cargo.toml after preparing any desktop resources. This does not produce an installer.
+## Check the source
+
+Use a dedicated Python environment that meets the [project requirements](pyproject.toml). Install the Python `build` frontend in that environment before building a wheel. The UI check also requires Node 24 and npm. Start in a clean checkout at the repository root.
+
+```sh
+npm ci --ignore-scripts
+npm run build
+python -m build --wheel
+```
+
+Keep the Python environment separate from the UI build. Read [the third-party notice](THIRD_PARTY_NOTICES.md) before packaging native components.
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-Source-available evaluation. See the root license file for the applicable terms. Third-party material retains its own terms.
+[Source-available evaluation](LICENSE) applies to the original project material. Third-party components retain their own terms.
